@@ -8,7 +8,6 @@ class Portfolio{
         this.bindEvents();
         this.initTheme();
         this.initScrollReveal();
-        this.loadingAnimations();
     }
 
     bindEvents() {
