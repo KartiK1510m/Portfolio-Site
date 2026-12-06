@@ -17,10 +17,6 @@ class Portfolio{
 
         document.querySelector('.theme-toggle').addEventListener('click', () => this.toggleTheme());
 
-        document.getElementById('downloadCV').addEventListener('click', (e) => {
-            e.preventDefault();
-            this.downloadCV();
-        });
 
         document.querySelectorAll('.project-card[data-url]').forEach(card => {
             card.addEventListener('click', () => this.openProject(card.dataset.url));
@@ -103,59 +99,6 @@ class Portfolio{
         }
     }
 
-    downloadCV(){
-        const link = document.createElement('a');
-        const cvContent = this.generateCVContent();
-        const blob = new Blob([cvContent], {type:'text/plain'});
-        const url = URL.createObjectURL(blob);
-
-        link.href = url;
-        link.download = 'Kartik_Mishra_CV.txt';
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-
-        this.showNotification('CV downloaded successfully!');
-    }
-
-    generateCVContent(){
-        return `
-        KARTIK MISHRA
-        Full Stack Developer
-        
-        Contact:
-        Email: kartik.cg15@gmail.com
-        Phone: +91 9202177344
-        Location: Madhya Pradesh, India
-        
-        EXPERIENCE:
-        • Fresher gaining experience in Full Stack Development
-        • Specialized in MERN Stack (MongoDB, Express.js, React, Node.js)
-        • Strong foundation in C++ and Data Structures & Algorithms
-        
-        TECHNICAL SKILLS:
-        • Frontend: React.js, HTML5, CSS3, JavaScript
-        • Backend: Node.js, Express.js, RESTful APIs
-        • Database: MongoDB, MySQL
-        • Programming: C++, Data Structures & Algorithms
-        • Tools: Git, VS code, npm, webpack
-        
-        PROJECTS:
-        • Password Manager - Secure credentail storage with encryption
-        • Task Management App - Real-time collaboration features
-        • Portfolio Website - Responsive design with animations
-        
-        CERTIFICATIONS:
-        • Full Stack Web Development - FreeCodeCamp
-        • MERN Stack - ApnaCollege
-        
-        ABOUT: 
-        Passionate developer focused on creating efficient, scalable, solutions.
-        Strong problem-solving skills with attention to detail and clean code practices.
-        Always eager to learn new technologies and contribute to meaningful projects
-        `.trim();
-    }
 
     openProject(url) {
         if(url && url !== '#') {

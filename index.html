@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
     <title>Kartik Mishra - Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="icon.png">
@@ -38,14 +39,10 @@
                         <div class="profile-image"><img id="profile-img" src="icon.png" alt="Kartik Mishra - Developer"></div>
                     </div>
                     <div class="intro-section">
-                        <h1>Hello, I'm <span class="highlight">Kartik Mishra</span><br>A Full Stack Developer</h1>
-                        <p>I craft beautiful and functional web applications with modern technologies, focusing on clean code, user experience, and scalable solutions.</p>
-                        <a href="#" class="cta-button" id="downloadCV">
-                            <span>Download CV</span>
-                            <div class="cta-icon">
-                                <i class="fas fa-download"></i>
-                            </div>
-                        </a>
+                        <h1>Hey!, I'm <span class="highlight">Kartik Mishra👋</span><br>Aspiring Full-Stack Developer</h1>
+                        <p>I'm a Computer Science student passionate about web development, building projects and learning how things work behind the scenes.</p>
+                        <h4><i class="fa-solid fa-location-dot"></i> Medi-Caps University, Indore</h4>
+                    
                     </div>
                 </div>
         </div>
@@ -60,31 +57,42 @@
             <h1 class="page-title">About Me</h1>
             <div class="about-content">
                 <div class="about-text">
-                    <p>Hey there! I'm Kartik, a passionate full-stack developer with over 3 years of experience turning ideas into digital reality. What started as curiosity about "how website work" has evolveed into a genuine love for crafting solutions that make people's lives easier.</p>
-
-                    <p>i specialize in the <strong>MERN stack</strong> (MongoDB, Express.js, React, Node.js) and have a solid foundation in <strong>C++</strong> and <strong>Data Structures & Algorithms</strong>. I believe great code isn't just about making things work-it's about making them work beautifully, efficiently, and maintainably</p>
-
-                    <p><strong>What drives me:</strong> I'm genuinely excited by complex problems that require creative solutions. Whether it's optimizing database queries, designing intuitive user interface, or architecting scalable backend systems, I approach each challenge with enthusiasm and attention to detail.</p>
-
-                    <p><strong>Beyond coding:</strong> When  I'm debugging or building new features, you'll find me exploring emerging technologies, contibuting to open-source projects, or mentoring fellow developers. I'm particularly intrested in AI integration, progressive web apps, and modern development workflows.</p>
-
-                    <p><strong>Looking ahead:</strong> My goal is to continue growing as a developer while building products that genuinely impact users lives. I'm always eager to collaborate on meaningful projects and learn from the amazing developer community.</p>
-
+                    <p>Hey there! I'm Kartik, a Computer Science student at Medi-Caps University who loves building for the web. What started as curiosity about "how websites work" has grown into a genuine love for creating things that make people's lives easier.</p>
+                    <p>I'm learning the <strong>MERN stack</strong> (MongoDB, Express.js, React, Node.js) and have a solid foundation in <strong>C++</strong> and <strong>Data Structures & Algorithms</strong>. I believe great code isn't just about making things work, it's about making them work cleanly, efficiently, and maintainably.</p>
+                    <p><strong>What drives me:</strong> I'm excited by problems that need creative solutions. Whether it's optimizing database queries, designing intuitive interfaces, or structuring backend systems, I try to approach each challenge with curiosity and attention to detail.</p>
+                    <p><strong>Beyond coding:</strong> When I'm not building, I'm exploring emerging technologies. I'm particularly interested in AI integration, progressive web apps, and modern development workflows.</p>
+                    <p><strong>Looking ahead:</strong> My goal is to keep growing as a developer and build products that genuinely help users. I'm always eager to collaborate on meaningful projects and learn from the developer community.</p>
                 </div>
-
+                
+                
+                
                 <div class="stat-card github-card loading">
-    <h3>GitHub Activity</h3>
-    <p>Active contributer with constant commits and diverse projects showcasing full-stack capabilities.</p>
-    <iframe src="github-graph/index.html" title="GitHub contribution graph" class="contrib-frame" loading="lazy"></iframe>
-</div>
+                    <h3>GitHub Activity</h3>
+                    <p id="gh-summary">Loading...</p>
+                    <div id="gh-graph" class="lc-graph"></div>
+                </div>
                     <div class="stat-card loading">
-                        <h3>Problem Solving</h3>
-                        <p>Regular practice on competitive programming platforms, strengthening algorithmic thinking.</p>
+                        <h3>LeetCode Activity</h3>
+                        <p id="lc-summary">Loading...</p>
+                        <div id="lc-graph" class="lc-graph"></div>
+                    </div>
+                
+                <div class="stat-card duo-card loading">
+                    <div class="duo-header">
+                        <div class="duo-badge"><i class="fas fa-language"></i></div>
+                        <div>
+                            <h3>Duolingo</h3>
+                            <p id="duo-course" class="duo-course">Loading...</p>
+                        </div>
+                    </div>
+                    <div class="duo-stats">
+                        <div class="duo-stat duo-streak"><i class="fas fa-fire"></i><strong id="duo-streak">-</strong><span>day streak</span></div>
+                        <div class="duo-stat duo-xp"><i class="fas fa-bolt"></i><strong id="duo-xp">-</strong><span>total XP</span></div>
+                        <div class="duo-stat duo-level"><i class="fas fa-star"></i><strong id="duo-level">-</strong><span>level</span></div>
                     </div>
                 </div>
             </div>
-        </div>
-     </section>
+        </section>
 
 
      <!-- SKILLS CARDS ABOUT SEC -->
@@ -93,17 +101,50 @@
         <div class="content-page">
             <h2 class="page-title">Technical Skills</h2>
             <div class="skills-grid">
-                <div class="skill-card loading">
-                    <div class="skill-icon">MERN</div>
-                    <div class="skill-title">Full Stack MERN Developer</div>
+                <div class="skill-group loading">
+                    <h3 class="skill-group-title"><i class="fas fa-code"></i> Languages</h3>
+                    <div class="skill-items">
+                        <div class="skill-item"><i class="devicon-cplusplus-plain"></i><span>C++</span></div>
+                        <div class="skill-item"><i class="devicon-javascript-plain"></i><span>JavaScript</span></div>
+                    </div>
                 </div>
-                <div class="skill-card loading">
-                    <div class="skill-icon">C++</div>
-                    <div class="skill-title">C++ Programming</div>
+
+                <div class="skill-group loading">
+                    <h3 class="skill-group-title"><i class="fas fa-laptop-code"></i> Frontend</h3>
+                    <div class="skill-items">
+
+                        <div class="skill-item"><i class="devicon-html5-plain"></i><span>HTML5</span></div>
+                        <div class="skill-item"><i class="devicon-css3-plain"></i><span>CSS3</span></div>
+                        <div class="skill-item"><i class="devicon-react-original"></i><span>React</span></div>
+                    </div>
                 </div>
-                <div class="skill-card loading">
-                    <div class="skill-icon">DSA</div>
-                    <div class="skill-title">Data Structures & Algorithms</div>
+
+                <div class="skill-group loading">
+                    <h3 class="skill-group-title"><i class="fas fa-server"></i> Backend</h3>
+                    <div class="skill-items">
+                        <div class="skill-item"><i class="devicon-nodejs-plain"></i><span>Node.js</span></div>
+                        <div class="skill-item"><i class="devicon-express-original"></i><span>Express</span></div>
+                        <div class="skill-item"><i class="fas fa-plug"></i><span>REST APIs</span></div>
+                    </div>
+                </div>
+
+                <div class="skill-group loading">
+                    <h3 class="skill-group-title"><i class="fas fa-database"></i> Databases</h3>
+                    <div class="skill-items">
+                        <div class="skill-item"><i class="devicon-mongodb-plain"></i><span>MongoDB</span></div>
+                        <div class="skill-item"><i class="devicon-mysql-plain"></i><span>MySQL</span></div>
+                    </div>
+                </div>
+
+                <div class="skill-group loading">
+                    <h3 class="skill-group-title"><i class="fas fa-wrench"></i> Tools & CS</h3>
+                    <div class="skill-items">
+                        <div class="skill-item"><i class="devicon-git-plain"></i><span>Git</span></div>
+                        <div class="skill-item"><i class="devicon-github-original"></i><span>GitHub</span></div>
+                        <div class="skill-item"><i class="devicon-vscode-plain"></i><span>VS Code</span></div>
+                        <div class="skill-item"><i class="devicon-npm-original-wordmark"></i><span>npm</span></div>
+                        <div class="skill-item"><i class="fas fa-sitemap"></i><span>DSA</span></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -144,7 +185,7 @@
      <section class="page-container" id="certificates">
         <div class="content-page">
             <h1 class="page-title">Certificates</h1>
-            <p class="page-subtitle">Professonal certifications and achievements that validate my technical expertise.</p>
+            <p class="page-subtitle">Professional certifications and achievements that validate my technical expertise.</p>
 
             <div class="certificates-grid">
                 <div class="certificate-item loading" data-cert="Apna-College-Delta-Certificate-PNG.jpg">
@@ -168,16 +209,12 @@
         <div class="content-page">
             <h1 class="page-title">Contact</h1>
             <div class="contact-content">
-                <p class="page-subtitle">Let's collaborate and build something amazing together! I'm always excited to discuss new opportunities and intresting projects.</p>
+                <p class="page-subtitle">Let's collaborate and build something amazing together! I'm always excited to discuss new opportunities and interesting projects.</p>
 
                 <div class="contact-info">
                     <div class="contact-item loading">
                         <i class="fas fa-envelope"></i>
                         <span>kartik.1510m@gmail.com</span>
-                    </div>
-                    <div class="contact-item loading">
-                        <i class="fas fa-phone"></i>
-                        <span>+91 9202177344</span>
                     </div>
                     <div class="contact-item loading">
                         <i class="fas fa-map-marker-alt"></i>
@@ -213,5 +250,8 @@
 
 
     <script src="script.js"></script>
+    <script src="github-activity.js"></script>
+    <script src="leetcode-graph.js"></script>
+    <script src="duolingo-card.js"></script>
 </body>
 </html>
