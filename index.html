@@ -92,6 +92,7 @@
                     </div>
                 </div>
             </div>
+            </div>
         </section>
 
 
@@ -159,23 +160,33 @@
             <p class="page-subtitle">Here are some of my recent projects that showcase my skills and passion for development.</p>
 
             <div class="projects-grid">
-                <div class="project-card loading" data-url="https://github.com/KartiK1510m/Bookmark-Manager">
-                    <div class="project-image"><img src="bookmarkMngr_ss.png" alt="Bookmark Manager"></div>
+                
+                <div class="project-card loading"
+                data-github="https://github.com/KartiK1510m/Portfolio-Site"
+                data-live="https://kartik1510m.github.io/Portfolio-Site/">
+                    <div class="project-image"><img src="portfolio-site_SS.png" alt="Portfolio Site"></div>
                     <div class="project-content">
-                        <h3 class="project-title">Bookmark Manager</h3>
-                        <p class="project-description">A simple extension that allows users to save, organize, and manage bookmarks with local storage.</p>
-                        <div class="project-tech">HTML5, CSS3, Javascript</div>
+                        <h3 class="project-title">Portfolio Site</h3>
+                        <p class="project-description">A responsive portfolio with light/dark themes, auto-updating coding stats and filterable certificates.</p>
+                        <div class="project-tech">HTML5, CSS3, Javascript, Node.js, Github Actions</div>
                     </div>
                 </div>
 
+                    <div class="project-card loading"
+                    data-github="https://github.com/KartiK1510m/Bookmark-Manager"
+                    data-store="https://chromewebstore.google.com/detail/%F0%9F%93%9A-bookmark-manager/oahjeonkhhpgonbeihnhebldkoffkmnj">
+                        <div class="project-image"><img src="bookmarkMngr_ss.png" alt="Bookmark Manager"></div>
+                        <div class="project-content">
+                            <h3 class="project-title">Bookmark Manager</h3>
+                            <p class="project-description">A simple extension that allows users to save, organize, and manage bookmarks with local storage.</p>
+                            <div class="project-tech">HTML5, CSS3, Javascript</div>
+                        </div>
+                    </div>
 
 
-                <!-- MORE TO ADD!!!!!!!!!!!!! -->
 
-
-
-            </div>
         </div>
+    </div>
      </section>
 
 
@@ -187,17 +198,25 @@
             <h1 class="page-title">Certificates</h1>
             <p class="page-subtitle">Professional certifications and achievements that validate my technical expertise.</p>
 
-            <div class="certificates-grid">
-                <div class="certificate-item loading" data-cert="Apna-College-Delta-Certificate-PNG.jpg">
-                    <h3 class="certificate-title">Full Stack Web Development</h3>
-                    <p class="certificate-issuer">ApnaCollege</p>
+                <div class="cert-filters">
+                    <button type="button" class="cert-filter active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="cert-filter" data-filter="course" aria-pressed="false">Courses</button>
+                    <button type="button" class="cert-filter" data-filter="event" aria-pressed="false">Events</button>
                 </div>
+                    
+                <div class="certificates-grid">
+                    <div class="certificate-item loading" data-category="course" data-cert="Apna-College-Delta-Certificate-PNG.jpg">
+                        <h3 class="certificate-title">Full Stack Web Development</h3>
+                        <p class="certificate-issuer">ApnaCollege</p>
+                    </div>
 
+                    <div class="certificate-item loading" data-category="event" data-cert="LLM-Behind-The-Scenes-MedicapsUni-GDG-On-Campus-(Virtual).jpg">
+                        <h3 class="certificate-title">LLM Behind the Scenes</h3>
+                        <p class="certificate-issuer">Google on Campus Medi-Caps University · Virtual event</p>
+                    </div>
 
-                <!-- MORE TO ADD!!!!!!!!! -->
-
-
-            </div>
+                </div>
+                
         </div>
      </section>
 
@@ -248,6 +267,15 @@
         </div> 
     </div>
 
+    <div class="modal" id="projectModal">
+        <div class="modal-content project-picker">
+        <button type="button" class="modal-close project-close">&times;</button>
+        <h3 id="projectModalTitle"></h3>
+        <p>Where do you want to open it?</p>
+        <div id="projectLinks"></div>
+    </div>
+</div>
+
 
     <script src="script.js"></script>
     <script src="github-activity.js"></script>
@@ -255,3 +283,5 @@
     <script src="duolingo-card.js"></script>
 </body>
 </html>
+
+

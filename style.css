@@ -450,6 +450,40 @@ body::-webkit-scrollbar-thumb:hover {
 
 /* CERTIFICATES */
 
+.cert-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.cert-filter {
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cert-filter:hover {
+    border-color: var(--primary-color);
+}
+
+.cert-filter.active {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+
+[data-theme="light"] .cert-filter.active {
+    color: #000;
+}
+
+
+
 .certificates-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -880,3 +914,75 @@ body::-webkit-scrollbar-thumb:hover {
 
 #skills { min-height: auto; }
 #skills .content-page { padding-top: 6rem; }
+
+
+
+.project-picker {
+    max-width: 380px;
+    width: 90%;
+    margin: 22vh auto;
+    padding: 2.5rem 2rem 2rem;
+    border-radius: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 20px 60px var(--shadow-color);
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.project-picker h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.project-picker p {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.project-picker .project-close {
+    top: 0.5rem;
+    right: 1rem;
+    color: var(--text-muted);
+}
+
+.project-picker .project-close:hover {
+    color: var(--primary-color);
+}
+
+.project-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.8rem;
+    padding: 0.7rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.project-link i {
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.project-link:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 20px var(--shadow-color);
+}
+
+[data-theme="light"] .project-link i {
+    color: #000;
+}
+

@@ -18,14 +18,21 @@ class Portfolio{
         document.querySelector('.theme-toggle').addEventListener('click', () => this.toggleTheme());
 
 
-        document.querySelectorAll('.project-card[data-url]').forEach(card => {
-            card.addEventListener('click', () => this.openProject(card.dataset.url));
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', () => this.openProject(card));
+        });
+        
+        const projectModal = document.getElementById('projectModal');
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal || e.target.closest('.project-close, .project-link')) this.closeProjectModal();
         });
 
         document.querySelectorAll('.certificate-item[data-cert]').forEach(cert => {
             cert.addEventListener('click', () => this.openCertificate(cert.dataset.cert));
         });
 
+
+        this.initCertFilters();
         document.querySelector('.modal-close').addEventListener('click', () => this.closeModal());
         document.getElementById('certificateModal').addEventListener('click', (e) => {
             if(e.target.id === 'certificateModal') this.closeModal();
@@ -33,6 +40,31 @@ class Portfolio{
 
         document.addEventListener('keydown', (e) => this.handleKeyboard(e));
     }
+
+
+    initCertFilters(){
+    const buttons = document.querySelectorAll('.cert-filter');
+    const certs = document.querySelectorAll('.certificate-item');
+    const matches = (cert, filter) => filter === 'all' || cert.dataset.category === filter;
+
+    buttons.forEach(button => {
+        const filter = button.dataset.filter;
+        const count = [...certs].filter(cert => matches(cert, filter)).length;
+        button.textContent += ` (${count})`;
+
+        button.addEventListener('click', () => {
+            buttons.forEach(b => {
+                b.classList.toggle('active', b === button);
+                b.setAttribute('aria-pressed', b === button);
+            });
+            certs.forEach(cert => {
+                cert.hidden = !matches(cert, filter);
+                if (!cert.hidden) cert.classList.add('reveal', 'active');
+            });
+        });
+    });
+}
+
 
 
     switchPage(pageId){
@@ -100,13 +132,40 @@ class Portfolio{
     }
 
 
-    openProject(url) {
-        if(url && url !== '#') {
-            window.open(url, '_blank', 'noopener,noreferrer');
-        } else {
-            this.showNotification('Project demo coming soon!');
-        }
+
+    openProject(card) {
+    const options = [
+        ['github', 'GitHub Repo', 'fab fa-github'],
+        ['store', 'Chrome Web Store', 'fab fa-chrome'],
+        ['live', 'Live Site', 'fas fa-globe']
+    ];
+    const links = document.getElementById('projectLinks');
+    links.innerHTML = '';
+
+    options.forEach(([key, label, icon]) => {
+        const url = card.dataset[key];
+        if (!url) return;
+        const link = document.createElement('a');
+        link.className = 'project-link';
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.innerHTML = `<i class="${icon}"></i> ${label}`;
+        links.appendChild(link);
+    });
+
+    if (!links.children.length) {
+        this.showNotification('Project demo coming soon!');
+        return;
     }
+    document.getElementById('projectModalTitle').textContent = card.querySelector('.project-title').textContent;
+    document.getElementById('projectModal').style.display = 'block';
+}
+
+closeProjectModal() {
+    document.getElementById('projectModal').style.display = 'none';
+}
+
 
     openCertificate(certData) {
         const modal = document.getElementById('certificateModal');
@@ -166,6 +225,7 @@ class Portfolio{
     handleKeyboard(e) {
         if (e.key === 'Escape') {
             this.closeModal();
+            this.closeProjectModal();
         }
 
         if (e.key >= '1' && e.key <= '5' && !e.ctrlKey && !e.altKey) {
